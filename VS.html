@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Excel+Python vs クラウド ワークフロー比較</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="title">Excel＋Python vs クラウド ワークフロー比較</div>
+        <div class="vs-diagram">
+            <!-- Excel+Python Column -->
+            <div class="flow-col left-col">
+                <div class="step-box excel">
+                    <span class="icon">💻</span> 外注ユーザーPC
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box excel">
+                    <span class="icon">📊</span> Excelファイルを開く
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box excel">
+                    <span class="icon">🔘</span> 「成果物アップロード」ボタン（VBA）
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box python">
+                    <span class="icon">🐍</span> VBAでPython起動
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box jmotto">
+                    <span class="icon">🔑</span> PythonでJ-MOTTOログイン/API操作
+                </div>
+                <div class="arrow"></div>
+                <div class="branch">
+                    <div class="step-box upload-human">
+                        <span class="icon">⬆️</span> 成果物をアップロード
+                        <br>（またはアップロード画面を開く）
+                    </div>
+                    <div class="step-box upload-ng">
+                        <span class="icon">❌</span> アップロード結果（OK/NG）
+                        <br>NGなら再アップロード
+                    </div>
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box excel">
+                    <span class="icon">🔄</span> 結果をExcelに書き戻し（OK/NG）
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box report">
+                    <span class="icon">📝</span> OKなら報告書をアップロード
+                    <br>記入ミスは会社側で再確認<br>処理後、最終保存
+                </div>
+            </div>
+            <!-- VS Center -->
+            <div class="vs-center">Vs</div>
+            <!-- Cloud Column -->
+            <div class="flow-col right-col">
+                <div class="step-box excel">
+                    <span class="icon">💻/📱</span> 外注ユーザーPC/スマホ
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box cloud">
+                    <span class="icon">☁️</span> クラウドにアクセス
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box auth">
+                    <span class="icon">🆔</span> ユーザーID・パスワード認証
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box upload">
+                    <span class="icon">⬆️</span> 成果物をアップロード
+                </div>
+                <div class="arrow arrow-short"></div>
+                <div class="step-box system">
+                    <span class="icon">⏰</span> システムがJ‑MOTTO APIで成果物確認
+                </div>
+                <div class="arrow arrow-short"></div>
+                <div class="step-box system">
+                    <span class="icon">✅</span> アップロード結果をOK／NGで返却
+                    <br>NGなら待機、OKなら次へ
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box success">
+                    <span class="icon">📄</span> 規定に沿ってクラウドでレポート生成
+                    <br>違反時は警告、再作業削減
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box final">
+                    <span class="icon">🔄</span> システム更新もクラウド側のみでOK
+                    <br>（再配布不要・スケーラブル）
+                </div>
+            </div>
+        </div>
+        <div class="note">
+            クラウド運用では、外注の方はローカルのExcelやPythonを管理する必要がなく、<br> モバイルからも利用可能。お客様側もリンク共有だけで運用でき、
+            <br> 手動確認作業が減り、データ整合性も向上します。
+        </div>
+        <div class="cloud-advantages">
+            <h3>クラウド型フローの追加メリット</h3>
+            <ul>
+                <li><b>どこからでもアクセス可能</b>：PC・スマートフォン・タブレットなど、端末を問わず利用可能。出張先や在宅勤務でも即時対応。</li>
+                <li><b>インストール・配布不要</b>：ExcelやPythonのバージョン違いによるトラブルがゼロ。新機能追加や修正もクラウド側だけで完結、再配布不要。</li>
+                <li><b>セキュリティ・権限管理が強化</b>：ユーザーID・パスワードによる厳格なアクセス制御。アクセスログや操作履歴も自動で記録。</li>
+                <li><b>自動チェック・自動通知</b>：成果物のアップロード状況をシステムが自動監視。NG時は自動でリマインド、OK時は次工程へ自動進行。</li>
+                <li><b>データの一元管理・整合性向上</b>：全てのデータがクラウド上で一元管理され、最新版のみが流通。手動転記や二重管理によるミスが激減。</li>
+                <li><b>運用コスト・工数の削減</b>：手動チェックやファイル授受の手間が大幅に減少。管理者の負担も軽減。</li>
+                <li><b>スケーラビリティ・拡張性</b>：利用者数や機能追加にも柔軟に対応。将来的な他システム連携も容易。</li>
+                <li><b>BCP（事業継続計画）対策</b>：ローカルPCの故障や紛失時も、データはクラウドで安全に保管。災害時も業務継続が可能。</li>
+                <li><b>リアルタイム性・即時反映</b>：アップロードやレポート生成が即時反映。ステータスや進捗もリアルタイムで把握。</li>
+                <li><b>ユーザー体験の向上</b>：シンプルな操作画面で、ITリテラシーが高くない方でも直感的に利用可能。サポート・マニュアルもオンラインで一元提供。</li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>
